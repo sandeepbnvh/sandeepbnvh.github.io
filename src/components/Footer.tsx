@@ -6,9 +6,9 @@ export default function Footer() {
   return (
     <footer
       style={{ backgroundColor: 'var(--bg-page)', borderColor: 'var(--border-subtle)' }}
-      className="border-t py-5"
+      className="border-t py-4 sm:py-5"
     >
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-1.5 px-4 text-center text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 sm:text-left">
         <span>
           <strong className="font-semibold text-[var(--text-primary)]">{PROFILE.name}</strong> —{' '}
           {PROFILE.title}

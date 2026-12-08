@@ -12,7 +12,7 @@ interface NavbarProps {
 
 const TAB_LINKS: { id: WorkspaceTab; label: string }[] = [
   { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills & Edu' },
+  { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -42,14 +42,14 @@ export default function Navbar({ activeTab, onSelectTab }: NavbarProps) {
         Skip to main content
       </a>
 
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             goHome();
           }}
-          className="text-base font-bold tracking-tight text-[var(--text-primary)]"
+          className="text-sm font-bold tracking-tight text-[var(--text-primary)] sm:text-base"
         >
           Sandeep <span className="text-[var(--accent-hover)]">A N</span>
         </a>
@@ -89,14 +89,14 @@ export default function Navbar({ activeTab, onSelectTab }: NavbarProps) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeFileName}
-            className="hidden items-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] sm:inline-flex"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] px-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] sm:px-3"
           >
             <FileDown className="h-3.5 w-3.5 text-[var(--accent-hover)]" aria-hidden="true" />
-            Resume
+            <span>Resume</span>
           </a>
 
           <ThemeToggle />
@@ -109,7 +109,7 @@ export default function Navbar({ activeTab, onSelectTab }: NavbarProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] md:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -119,7 +119,7 @@ export default function Navbar({ activeTab, onSelectTab }: NavbarProps) {
           id="mobile-nav-drawer"
           aria-label="Mobile"
           style={{ backgroundColor: 'var(--bg-page)', borderColor: 'var(--border-subtle)' }}
-          className="border-t px-4 py-4 md:hidden"
+          className="border-t px-4 py-3 md:hidden"
         >
           <ul className="flex flex-col gap-1">
             <li>
@@ -152,16 +152,6 @@ export default function Navbar({ activeTab, onSelectTab }: NavbarProps) {
                 </a>
               </li>
             ))}
-            <li className="pt-2">
-              <a
-                href={PROFILE.resumeUrl}
-                download={PROFILE.resumeFileName}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--border-card)] bg-[var(--bg-card)] text-sm font-semibold text-[var(--text-primary)]"
-              >
-                <FileDown className="h-4 w-4 text-[var(--accent-hover)]" aria-hidden="true" />
-                Download Resume
-              </a>
-            </li>
           </ul>
         </nav>
       )}
