@@ -5,31 +5,49 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>Sandeep A N | Senior SAP Technical Consultant & Fiori Developer</title>
-    
+
+    <title>Sandeep A N | Senior SAP Technical Consultant &amp; SAP Fiori Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sandeep A N — Senior SAP Technical Consultant &amp; SAP Fiori Developer with 6+ years of experience across SAPUI5, Fiori, S/4HANA, OData Gateway, and SAP BTP/CAP."
+    />
+    <meta
+      name="keywords"
+      content="Sandeep A N, SAP Technical Consultant, SAP Fiori Developer, SAPUI5, SAP S/4HANA, SAP BTP, SAP CAP, OData, SAP Gateway, Fiori Launchpad"
+    />
+    <meta name="author" content="Sandeep A N" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sandeepbnvh.github.io/" />
+    <meta property="og:title" content="Sandeep A N | Senior SAP Technical Consultant &amp; SAP Fiori Developer" />
+    <meta
+      property="og:description"
+      content="6+ years delivering Freestyle SAPUI5 &amp; Fiori applications, OData Gateway services, and SAP CAP cloud solutions."
+    />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    
-    <!-- Theme Prevention Script (FOUC) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent FOUC before hydration -->
     <script>
       {
-        const savedTheme = localStorage.getItem("theme");
-        if (savedTheme) {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-          // Update the meta tag value to keep the native UI scheme in sync
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
           const meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) {
-            meta.content = savedTheme === "dark" ? "dark" : "light";
-          }
+          if (meta) meta.setAttribute('content', savedTheme);
         }
       }
     </script>
   </head>
-  <body>
+  <body class="antialiased selection:bg-[#0070F2]/25">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

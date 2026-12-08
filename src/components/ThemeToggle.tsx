@@ -1,70 +1,62 @@
-import { useState, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
+
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'dark';
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light' || saved === 'dark') return saved;
+  const attr = document.documentElement.getAttribute('data-theme');
+  if (attr === 'light' || attr === 'dark') return attr;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    const attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'dark' || attr === 'light') return attr as 'light' | 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+  const applyTheme = (next: 'light' | 'dark', persist: boolean) => {
+    document.documentElement.setAttribute('data-theme', next);
     const meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) {
-      meta.setAttribute('content', theme);
+    if (meta) meta.setAttribute('content', next);
+    if (persist) {
+      localStorage.setItem('theme', next);
     }
-  }, [theme]);
+  };
 
   useEffect(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+      applyTheme(saved, false);
+    }
+
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const listener = (e: MediaQueryListEvent) => {
+    const handleSystemChange = (e: MediaQueryListEvent) => {
       if (!localStorage.getItem('theme')) {
-        setTheme(e.matches ? 'dark' : 'light');
+        const next = e.matches ? 'dark' : 'light';
+        setTheme(next);
+        applyTheme(next, false);
       }
     };
-    media.addEventListener('change', listener);
-    return () => media.removeEventListener('change', listener);
+    media.addEventListener('change', handleSystemChange);
+    return () => media.removeEventListener('change', handleSystemChange);
   }, []);
 
   const toggle = () => {
-    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    applyTheme(next, true);
   };
 
   return (
     <button
+      type="button"
       onClick={toggle}
-      className="theme-toggle-btn"
-      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-      style={{
-        background: 'var(--glass-bg)',
-        border: '1px solid var(--glass-border)',
-        borderRadius: '50%',
-        width: '40px',
-        height: '40px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        cursor: 'pointer',
-        padding: '0',
-        transition: 'transform var(--transition-fast), border-color var(--transition-fast)',
-        color: 'var(--text-primary)',
-        boxShadow: 'var(--shadow)',
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'scale(1.1) rotate(15deg)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'scale(1) rotate(0deg)';
-      }}
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
     >
-      {theme === 'light' ? (
-        <Moon size={20} style={{ transition: 'all 0.3s ease' }} />
+      {theme === 'dark' ? (
+        <Sun className="h-4 w-4" aria-hidden="true" />
       ) : (
-        <Sun size={20} style={{ transition: 'all 0.3s ease' }} />
+        <Moon className="h-4 w-4" aria-hidden="true" />
       )}
     </button>
   );
