@@ -7,19 +7,10 @@ export interface SkillGroup {
 export interface ExperienceItem {
   id: string;
   role: string;
-  company: string;
+  focus: string;
   duration: string;
-  location: string;
-  client: string;
   highlights: string[];
   technologies: string[];
-}
-
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  date: string;
-  location: string;
 }
 
 export const FORMSPREE_FORM_ID = 'xeewvgdk';
@@ -90,78 +81,36 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: 'pwc',
-    role: 'Senior Associate',
-    company: 'PwC India',
+    id: 'sap-btp',
+    role: 'Senior SAP Fiori & BTP Consultant',
+    focus: 'Enterprise Cloud & Fiori Extensions',
     duration: 'Aug 2025 – Present',
-    location: 'Bengaluru',
-    client: 'Page Industries (Jockey)',
     highlights: [
-      'Developed and enhanced SAP Fiori applications to streamline business processes using SAP Business Application Studio.',
-      'Leveraged SAP BTP and Cloud Application Programming Model (CAP) to build and integrate scalable cloud-native apps with backend services.',
-      'Delivered custom UI5 solutions (Four Point Inspection, BBIP QR Scanning with 50% lower API latency via CDS views) and Fiori Adaptation controller extensions.',
+      'Developing and enhancing SAP Fiori applications using SAP Business Application Studio and SAP BTP / CAP.',
+      'Delivering custom SAPUI5 solutions, CDS-backed scanning workflows, and Fiori Adaptation controller extensions.',
     ],
     technologies: ['SAP Fiori', 'SAP BTP', 'SAP CAP', 'SAPUI5', 'BAS', 'CDS Views'],
   },
   {
-    id: 'infosys',
+    id: 's4hana-tech',
     role: 'SAP Technical Consultant',
-    company: 'Infosys',
+    focus: 'S/4HANA Transformation & Launchpad',
     duration: 'Mar 2022 – Aug 2025',
-    location: 'Bengaluru',
-    client: 'Hitachi Energy Ltd',
     highlights: [
-      'Supported multi-phase SAP ECC to S/4HANA transformation and delivered user training for seamless SAP adoption.',
-      'Built & enhanced Freestyle SAPUI5 apps, Fiori Launchpad tiles/catalogs, and Gateway OData CRUD services.',
-      'Developed an SAP CAP POC (CDS, Node.js, UI5 integration) including server-side PDF generation via jsPDF.',
+      'Supported multi-phase SAP ECC to S/4HANA transformation, Fiori Launchpad configuration, and global user enablement.',
+      'Built Freestyle SAPUI5 apps, managed Gateway OData CRUD services, and created an SAP CAP POC with jsPDF.',
     ],
     technologies: ['S/4HANA', 'SAPUI5', 'Fiori Launchpad', 'OData', 'BAS', 'SAP CAP'],
   },
   {
-    id: 'tcs',
-    role: 'SAP Technical Consultant',
-    company: 'Tata Consultancy Services',
+    id: 'ui5-dev',
+    role: 'SAP UI5 / Fiori Developer',
+    focus: 'Custom SAPUI5 & OData Delivery',
     duration: 'Jan 2020 – Mar 2022',
-    location: 'Bengaluru',
-    client: 'GlaxoSmithKline (GSK)',
     highlights: [
-      'Built an end-to-end Freestyle SAPUI5 application for Physical Inventory Count Management.',
+      'Built end-to-end Freestyle SAPUI5 inventory applications with responsive XML views across desktop and mobile.',
       'Optimized SAP Frontend Server OData services and resolved UI5 performance bottlenecks.',
-      'Implemented consistent backend CRUD workflows across desktop and mobile devices.',
     ],
     technologies: ['SAPUI5', 'SAP Fiori', 'XML Views', 'SAP Gateway', 'OData', 'Web IDE'],
-  },
-  {
-    id: 'cquad',
-    role: 'Machine Learning Intern',
-    company: 'C-Quad Computers',
-    duration: '2019',
-    location: 'Belagavi',
-    client: 'Internal Project',
-    highlights: [
-      'Explored ML libraries, data pipelines, and implemented foundational classification/prediction algorithms.',
-    ],
-    technologies: ['Machine Learning', 'Data Pipelines'],
-  },
-];
-
-export const EDUCATION: EducationItem[] = [
-  {
-    degree: 'B.E., Computer Science',
-    institution: 'KLS Gogte Institute of Technology',
-    date: '2015 – 2019',
-    location: 'Belagavi, Karnataka',
-  },
-  {
-    degree: 'Pre-University (12th), Science',
-    institution: 'Alvas College',
-    date: '2013 – 2015',
-    location: 'Moodbidri, Karnataka',
-  },
-  {
-    degree: 'Secondary School (10th)',
-    institution: 'Vishwa Chetana School',
-    date: '2012 – 2013',
-    location: 'Davanagere, Karnataka',
   },
 ];

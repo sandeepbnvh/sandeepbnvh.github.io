@@ -4,14 +4,12 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  GraduationCap,
   Mail,
   MapPin,
   Phone,
   Send,
 } from 'lucide-react';
 import {
-  EDUCATION,
   EXPERIENCES,
   FORMSPREE_FORM_ID,
   PROFILE,
@@ -40,8 +38,7 @@ interface FormState {
 type FieldName = keyof FormState;
 
 export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSectionProps) {
-  // On mobile (< md), only one experience card is expanded at a time (default PwC India)
-  const [expandedExpId, setExpandedExpId] = useState<string>('pwc');
+  const [expandedExpId, setExpandedExpId] = useState<string>('sap-btp');
 
   const [formState, setFormState] = useState<FormState>({
     name: '',
@@ -148,7 +145,6 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
             Background &amp; Contact
           </h2>
 
-          {/* Full-width 3-segment switcher on mobile, compact inline on tablet/desktop */}
           <div
             role="tablist"
             aria-label="Portfolio sections"
@@ -178,13 +174,13 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
           </div>
         </div>
 
-        {/* Tab 1: Experience (Accordion on mobile, 2x2 grid on desktop) */}
+        {/* Tab 1: Generic Experience (Accordion on mobile, 3-col on desktop) */}
         {activeTab === 'experience' && (
           <div
             id="workspace-panel-experience"
             role="tabpanel"
             aria-labelledby="workspace-tab-experience"
-            className="grid gap-3 md:grid-cols-2 md:gap-4"
+            className="grid gap-3 md:grid-cols-3 md:gap-4"
           >
             {EXPERIENCES.map((exp) => {
               const isMobileExpanded = expandedExpId === exp.id;
@@ -194,7 +190,6 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
                   className="glass-card flex flex-col justify-between rounded-2xl p-4 sm:p-5"
                 >
                   <div>
-                    {/* Mobile accordion header button */}
                     <button
                       type="button"
                       onClick={() => setExpandedExpId(isMobileExpanded ? '' : exp.id)}
@@ -206,11 +201,9 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
                           {exp.duration}
                         </span>
                         <h3 className="mt-0.5 text-sm font-bold text-[var(--text-primary)]">
-                          {exp.role} — {exp.company}
+                          {exp.role}
                         </h3>
-                        <p className="text-xs text-[var(--text-muted)]">
-                          {exp.client} • {exp.location}
-                        </p>
+                        <p className="text-xs text-[var(--text-muted)]">{exp.focus}</p>
                       </div>
                       <span className="mt-1 shrink-0 text-[var(--text-muted)]">
                         {isMobileExpanded ? (
@@ -221,23 +214,18 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
                       </span>
                     </button>
 
-                    {/* Desktop static header */}
                     <div className="hidden md:block">
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="font-mono-tech text-[11px] font-medium text-[var(--accent-cyan)]">
-                          {exp.duration}
-                        </span>
-                        <span className="text-[11px] text-[var(--text-muted)]">{exp.location}</span>
-                      </div>
+                      <span className="font-mono-tech text-[11px] font-medium text-[var(--accent-cyan)]">
+                        {exp.duration}
+                      </span>
                       <h3 className="mt-2 text-base font-bold text-[var(--text-primary)]">
                         {exp.role}
                       </h3>
                       <p className="text-xs font-semibold text-[var(--accent-hover)]">
-                        {exp.company} • {exp.client}
+                        {exp.focus}
                       </p>
                     </div>
 
-                    {/* Details: collapsible on mobile, always open on md+ */}
                     <div className={isMobileExpanded ? 'block' : 'hidden md:block'}>
                       <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[var(--text-muted)] sm:mt-3.5 sm:space-y-2">
                         {exp.highlights.map((item) => (
@@ -269,7 +257,7 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
           </div>
         )}
 
-        {/* Tab 2: Skills & Education */}
+        {/* Tab 2: Skills & Certification */}
         {activeTab === 'skills' && (
           <div
             id="workspace-panel-skills"
@@ -297,34 +285,16 @@ export default function WorkspaceSection({ activeTab, onSelectTab }: WorkspaceSe
               ))}
             </div>
 
-            <div className="grid gap-3 md:grid-cols-4 md:gap-4">
-              <div className="glass-card rounded-2xl border-[var(--accent-cyan)]/35 p-4">
-                <div className="mb-1 flex items-center gap-1.5 font-mono-tech text-[10px] text-[var(--accent-cyan)]">
-                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                  CERTIFICATION
-                </div>
-                <p className="text-xs font-bold text-[var(--text-primary)]">
+            <div className="glass-card flex flex-col justify-between gap-2 rounded-2xl border-[var(--accent-cyan)]/35 p-4 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-2.5">
+                <Award className="h-4 w-4 shrink-0 text-[var(--accent-cyan)]" aria-hidden="true" />
+                <span className="text-xs font-bold text-[var(--text-primary)] sm:text-sm">
                   {PROFILE.certification.name}
-                </p>
-                <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                  {PROFILE.certification.date}
-                </p>
+                </span>
               </div>
-
-              {EDUCATION.map((edu) => (
-                <div key={edu.degree} className="glass-card rounded-2xl p-4">
-                  <div className="mb-1 flex items-center justify-between text-[10px] text-[var(--text-muted)]">
-                    <GraduationCap
-                      className="h-3.5 w-3.5 text-[var(--accent-hover)]"
-                      aria-hidden="true"
-                    />
-                    <span className="font-mono-tech">{edu.date}</span>
-                  </div>
-                  <p className="text-xs font-bold text-[var(--text-primary)]">{edu.degree}</p>
-                  <p className="mt-0.5 text-[11px] text-[var(--accent-cyan)]">{edu.institution}</p>
-                  <p className="text-[11px] text-[var(--text-muted)]">{edu.location}</p>
-                </div>
-              ))}
+              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                {PROFILE.certification.date}
+              </span>
             </div>
           </div>
         )}
